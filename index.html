@@ -77,11 +77,46 @@
   display: none;
 }
 </style>
+<link rel="stylesheet" href="assets/activity-showcase.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top"><i></i>ZHENG XITONG</a><nav class="navlinks" aria-label="主导航"><a href="#about">关于</a><a href="#projects">项目</a><a href="#approach">工程实践</a></nav><a class="navcta" href="#contact">联系我 ↗</a></div></header>
 <main id="top">
-<section class="wrap hero"><div><div class="eyebrow">NANJING UNIVERSITY · COMMUNICATION ENGINEERING</div><h1>把想法<br><span>做成系统。</span></h1><p class="lead">你好，我是郑茜彤，南京大学通信工程专业本科生。关注通信系统、数字电路与逻辑设计、嵌入式软硬件、硬件开发及系统集成测试。</p><div class="hero-meta"><span class="pill">FPGA 与数字系统</span><span class="pill">嵌入式软硬件</span><span class="pill">通信与接口</span><span class="pill">系统集成与测试</span></div><div class="buttons"><a class="btn primary" href="#projects">浏览项目 ↓</a><a class="btn secondary" href="#about">认识我</a></div></div><div class="visual" aria-label="抽象信号波形视觉"><div class="visual-label">SIGNAL · SYSTEM · INTERACTION</div><div class="orbit"></div><div class="orb">郑</div><div class="trace"></div><div class="vtag">工程实践记录 / 2024—2026</div></div><div class="scroll">SCROLL TO EXPLORE　↓</div></section>
+<section class="wrap hero"><div><div class="eyebrow">NANJING UNIVERSITY · COMMUNICATION ENGINEERING</div><h1>把想法<br><span>做成系统。</span></h1><p class="lead">你好，我是郑茜彤，南京大学通信工程专业本科生。关注通信系统、数字电路与逻辑设计、嵌入式软硬件、硬件开发及系统集成测试。</p><div class="hero-meta"><span class="pill">FPGA 与数字系统</span><span class="pill">嵌入式软硬件</span><span class="pill">通信与接口</span><span class="pill">系统集成与测试</span></div><div class="buttons"><a class="btn primary" href="#projects">浏览项目 ↓</a><a class="btn secondary" href="#about">认识我</a></div></div><section class="activity-showcase" aria-label="郑茜彤的肖像与活动照片">
+    <div class="activity-heading">
+      <span>活动照片</span>
+      <div class="activity-controls" hidden>
+        <button type="button" data-step="-1" aria-label="上一张活动照片" aria-controls="activity-track">‹</button>
+        <button type="button" data-step="1" aria-label="下一张活动照片" aria-controls="activity-track">›</button>
+      </div>
+    </div>
+    <div class="activity-gallery">
+      <ul class="activity-track" id="activity-track" tabindex="0" aria-label="活动照片，可左右浏览">
+        <li class="activity-slide">
+          <figure class="activity-card" data-slot="1">
+            <figcaption>图 1</figcaption>
+          </figure>
+        </li>
+        <li class="activity-slide">
+          <figure class="activity-card" data-slot="2">
+            <figcaption>图 2</figcaption>
+          </figure>
+        </li>
+        <li class="activity-slide">
+          <figure class="activity-card" data-slot="3">
+            <figcaption>图 3</figcaption>
+          </figure>
+        </li>
+        <li class="activity-slide">
+          <figure class="activity-card" data-slot="4">
+            <figcaption>图 4</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+    <img class="activity-portrait" src="assets/zheng-xitong-hero.webp" alt="郑茜彤身穿蓝色西装，望向右侧" width="867" height="1040" fetchpriority="high">
+    <div class="activity-preview" aria-hidden="true" hidden></div>
+  </section><div class="scroll">SCROLL TO EXPLORE　↓</div></section>
 <section class="section" id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / ABOUT</div><h2>关于我</h2></div><p class="section-desc">从信号、电路到系统集成，喜欢把分散的模块连成能运行、能验证的完整作品。</p></div><div class="about-grid"><p>目前就读于南京大学电子科学与工程学院通信工程专业。课程与项目实践覆盖 FPGA 多媒体系统、单片机信号采集显示和嵌入式交互终端，积累了从方案设计、软硬件实现到系统联调与交付的实践经验。</p><div class="facts"><div class="fact"><small>教育背景</small><strong>南京大学 · 通信工程</strong></div><div class="fact"><small>当前阶段</small><strong>本科大三</strong></div><div class="fact"><small>关注方向</small><strong>通信 · 数字系统 · 嵌入式 · 硬件</strong></div><div class="fact"><small>实习计划</small><strong>工程实践与系统开发</strong></div></div></div></div></section>
 <section class="section" id="projects"><div class="wrap"><div class="section-head"><div><div class="kicker">02 / SELECTED WORK</div><h2>项目经历</h2></div><p class="section-desc">点击项目卡片展开技术方案、负责内容和验证方式。</p></div><div class="project-list">
 <details class="project" open><summary><span class="num">01</span><div><h3>安芯应急智显终端</h3><div class="subtitle">安路 FPGA 多媒体发布与声音监测系统</div></div><span class="expand">＋</span></summary><div class="project-body"><span class="role">项目负责人 · 全流程</span><p><b>系统全貌</b>　面向应急信息发布与声音监测，系统由显示主板、网络副板和 PC 监测端组成。显示主板负责 TF 卡图片/视频读取、画面处理与 HDMI 输出，并集成音频播放、同步字幕、声音波形和应急报警；网络副板与 PC 端协同完成设备状态、历史数据、报警记录和远程阈值管理。</p><p><b>我的贡献</b>　作为项目负责人，统筹需求梳理与总体方案，主导 FPGA 与 PC 端开发，推进双板接口设计、软硬件集成、上板联调和工程交付，贯通从功能规划到整机验证的完整流程。</p><p><b>关键成果</b>　针对存储与 TF 卡带宽约束设计离线视频预处理及 FPGA 适配格式，在 640×360、25 fps 条件下将播放数据吞吐较原始 RGB565 流降低约 93.7%；完成多媒体显示、声音监测与报警、网络数据交互及远程阈值设置的系统集成，并通过模块仿真和双板联调验证。</p><p><b>技术能力</b>　FPGA/RTL 设计与验证、视频与图像数据处理、HDMI 显示、音频与同步字幕、UART 板间通信、PC 端软件开发、网络数据交互、软硬件系统集成与调试。</p><div class="project-gallery"><figure class="wide"><img src="assets/fpga-system-overview-v2.jpg" alt="FPGA多媒体系统现场整体展示" loading="lazy"><figcaption>系统整体展示：显示主板、网络副板与显示终端</figcaption></figure></div>
@@ -126,4 +161,5 @@ document.querySelectorAll('.project').forEach(item=>{item.addEventListener('togg
 </script>
 <script defer src="assets/vendor/hls.min.js"></script>
 <script defer src="assets/project-video.js"></script>
+<script defer src="assets/activity-showcase.js"></script>
 </body></html>

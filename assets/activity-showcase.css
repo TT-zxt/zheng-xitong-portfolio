@@ -1,0 +1,227 @@
+.hero > * {
+  min-width: 0;
+}
+
+.activity-showcase {
+  position: relative;
+  isolation: isolate;
+  min-height: 450px;
+  overflow: hidden;
+  border: 1px solid #364959;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 85%, #2b445b 0%, #1a2b40 38%, transparent 76%),
+    linear-gradient(150deg, #101925, #0c131e 70%);
+}
+
+.activity-heading {
+  position: absolute;
+  inset: 18px 20px auto;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #dce9f1;
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+.activity-controls {
+  display: flex;
+  gap: 7px;
+}
+
+.activity-controls[hidden],
+.activity-preview[hidden] {
+  display: none;
+}
+
+.activity-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #698395;
+  border-radius: 50%;
+  background: #132030;
+  color: #f4f8fa;
+  cursor: pointer;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.activity-controls button:hover {
+  border-color: #d8f36a;
+  color: #d8f36a;
+}
+
+.activity-controls button:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+.activity-controls button:focus-visible,
+.activity-track:focus-visible {
+  outline: 2px solid #d8f36a;
+  outline-offset: -2px;
+}
+
+.activity-gallery {
+  position: absolute;
+  inset: 68px 0 auto;
+  z-index: 1;
+}
+
+.activity-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 184px;
+  margin: 0;
+  padding: 20px clamp(22px, 5%, 40px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  list-style: none;
+  scroll-padding-inline: clamp(22px, 5%, 40px);
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+}
+
+.activity-track::-webkit-scrollbar {
+  display: none;
+}
+
+.activity-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.activity-slide {
+  flex: 0 0 clamp(136px, 34%, 188px);
+  scroll-snap-align: start;
+}
+
+.activity-card {
+  --card-accent: #93b9d8;
+  --card-pitch: -12deg;
+  --card-drop: -5px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.58;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #9ab8cd9c;
+  border-radius: 11px;
+  color: #f0f5ff;
+  background:
+    radial-gradient(ellipse at 24% 25%, color-mix(in srgb, var(--card-accent) 31%, #132741), transparent 72%),
+    repeating-linear-gradient(135deg, #ffffff0a 0 1px, transparent 1px 14px),
+    #18283b;
+  box-shadow: 0 12px 25px #060a1185;
+  transform: perspective(520px) translateY(var(--card-drop)) rotateY(var(--card-pitch));
+}
+
+.activity-card[data-slot="2"] {
+  --card-accent: #858ec8;
+  --card-pitch: -6deg;
+  --card-drop: 7px;
+}
+
+.activity-card[data-slot="3"] {
+  --card-accent: #61aeb3;
+  --card-pitch: 6deg;
+  --card-drop: -5px;
+}
+
+.activity-card[data-slot="4"] {
+  --card-accent: #b38aae;
+  --card-pitch: 12deg;
+  --card-drop: 7px;
+}
+
+.activity-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.activity-card figcaption {
+  z-index: 1;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: #0d1828cf;
+  font-size: .87rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.activity-preview {
+  position: absolute;
+  z-index: 5;
+  width: var(--preview-width);
+  left: var(--preview-x);
+  top: var(--preview-y);
+  pointer-events: none;
+}
+
+.activity-preview .activity-card {
+  border-color: #d8f36a;
+  box-shadow: 0 20px 42px #060a11c4;
+  animation: activity-enlarge .18s ease-out both;
+  transform: none;
+}
+
+@keyframes activity-enlarge {
+  from { opacity: .7; scale: .8; }
+  to { opacity: 1; scale: 1; }
+}
+
+.activity-portrait {
+  position: absolute;
+  z-index: 2;
+  inset: auto auto 0 50%;
+  width: 90%;
+  height: 86%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 22px #070d1899);
+}
+
+@media (max-width: 760px) {
+  .activity-showcase {
+    min-height: clamp(365px, 105vw, 495px);
+  }
+
+  .activity-gallery {
+    top: 62px;
+  }
+
+  .activity-track {
+    height: 140px;
+  }
+
+  .activity-slide {
+    flex-basis: clamp(120px, 42%, 166px);
+  }
+
+  .activity-portrait {
+    height: 75%;
+    width: 96%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-preview .activity-card {
+    animation: none;
+  }
+}
