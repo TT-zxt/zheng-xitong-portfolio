@@ -48,22 +48,18 @@ jobs:
           2765ea87b1addb9e57993c95a112abad3137c82b1a303a0013c01dafeabfdad4  ch32-demo.mp4
           827e23e3553c6911c4cc5d19d91799a1f85986010e25a9cd7aa3c7e92335b735  fpga-demo.mp4
           CHECKSUMS
-      - name: Create 720p playback copies
-        working-directory: assets
+      - name: Build adaptive video streams
         shell: bash
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y ffmpeg
           fi
-          for project in ch32 fpga; do
-            ffmpeg -hide_banner -loglevel error -nostdin -y \
-              -i "$project-demo.mp4" -map 0:v:0 -map 0:a:0 -map_metadata -1 \
-              -vf 'scale=1280:720:flags=lanczos,setsar=1,fps=30' \
-              -c:v libx264 -threads 4 -preset veryfast -profile:v main -level:v 3.1 \
-              -pix_fmt yuv420p -crf 20 -maxrate 1500k -bufsize 1800k -g 60 \
-              -c:a aac -ac 2 -b:a 96k -movflags +faststart "$project-demo-720p.mp4"
-          done
+          python3 scripts/build-video-streams.py
+          mkdir -p assets/vendor
+          package=$(npm pack --silent --pack-destination "$RUNNER_TEMP" hls.js@1.6.19)
+          tar -xOf "$RUNNER_TEMP/$package" package/dist/hls.min.js > assets/vendor/hls.min.js
+          tar -xOf "$RUNNER_TEMP/$package" package/LICENSE > assets/vendor/hls.LICENSE.txt
       - name: Upload site files
         id: upload
         uses: actions/upload-pages-artifact@v4
