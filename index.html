@@ -77,39 +77,43 @@
   display: none;
 }
 </style>
-<link rel="stylesheet" href="assets/activity-showcase.css">
+<link rel="stylesheet" href="assets/activity-showcase-v2.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top"><i></i>ZHENG XITONG</a><nav class="navlinks" aria-label="主导航"><a href="#about">关于</a><a href="#projects">项目</a><a href="#approach">工程实践</a></nav><a class="navcta" href="#contact">联系我 ↗</a></div></header>
 <main id="top">
 <section class="wrap hero"><div><div class="eyebrow">NANJING UNIVERSITY · COMMUNICATION ENGINEERING</div><h1>把想法<br><span>做成系统。</span></h1><p class="lead">你好，我是郑茜彤，南京大学通信工程专业本科生。关注通信系统、数字电路与逻辑设计、嵌入式软硬件、硬件开发及系统集成测试。</p><div class="hero-meta"><span class="pill">FPGA 与数字系统</span><span class="pill">嵌入式软硬件</span><span class="pill">通信与接口</span><span class="pill">系统集成与测试</span></div><div class="buttons"><a class="btn primary" href="#projects">浏览项目 ↓</a><a class="btn secondary" href="#about">认识我</a></div></div><section class="activity-showcase" aria-label="郑茜彤的肖像与活动照片">
-    <div class="activity-heading">
-      <span>活动照片</span>
-      <div class="activity-controls" hidden>
-        <button type="button" data-step="-1" aria-label="上一张活动照片" aria-controls="activity-track">‹</button>
-        <button type="button" data-step="1" aria-label="下一张活动照片" aria-controls="activity-track">›</button>
-      </div>
-    </div>
+    <div class="activity-heading">活动照片</div>
     <div class="activity-gallery">
-      <ul class="activity-track" id="activity-track" tabindex="0" aria-label="活动照片，可左右浏览">
+      <ul class="activity-track" tabindex="0" aria-label="活动照片，可使用左右方向键浏览">
         <li class="activity-slide">
-          <figure class="activity-card" data-slot="1">
-            <figcaption>图 1</figcaption>
+          <figure class="activity-card">
+            <img src="assets/activity-01.webp" alt="" draggable="false" decoding="async">
+            <figcaption>书院活动合影</figcaption>
           </figure>
         </li>
         <li class="activity-slide">
-          <figure class="activity-card" data-slot="2">
-            <figcaption>图 2</figcaption>
+          <figure class="activity-card">
+            <img src="assets/activity-02.webp" alt="" draggable="false" decoding="async">
+            <figcaption>夜间校园活动</figcaption>
           </figure>
         </li>
         <li class="activity-slide">
-          <figure class="activity-card" data-slot="3">
-            <figcaption>图 3</figcaption>
+          <figure class="activity-card">
+            <img src="assets/activity-03.webp" alt="" draggable="false" decoding="async">
+            <figcaption>书院联欢合影</figcaption>
           </figure>
         </li>
         <li class="activity-slide">
-          <figure class="activity-card" data-slot="4">
-            <figcaption>图 4</figcaption>
+          <figure class="activity-card">
+            <img src="assets/activity-04.webp" alt="" draggable="false" decoding="async">
+            <figcaption>志愿服务现场</figcaption>
+          </figure>
+        </li>
+        <li class="activity-slide">
+          <figure class="activity-card">
+            <img src="assets/activity-05.webp" alt="" draggable="false" decoding="async">
+            <figcaption>青春活力大赛</figcaption>
           </figure>
         </li>
       </ul>
@@ -161,5 +165,5 @@ document.querySelectorAll('.project').forEach(item=>{item.addEventListener('togg
 </script>
 <script defer src="assets/vendor/hls.min.js"></script>
 <script defer src="assets/project-video.js"></script>
-<script defer src="assets/activity-showcase.js"></script>
+<script defer src="assets/activity-showcase-v2.js"></script>
 </body></html>
