@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -16,6 +17,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -46,9 +49,30 @@ jobs:
           827e23e3553c6911c4cc5d19d91799a1f85986010e25a9cd7aa3c7e92335b735  fpga-demo.mp4
           CHECKSUMS
       - name: Upload site files
+        id: upload
         uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: .
+      - name: Wait for the uploaded artifact to become available
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts"
+          for attempt in {1..18}; do
+            artifact_ids=$(gh api --method GET "$endpoint" -f name="$PAGES_ARTIFACT" \
+              --jq '.artifacts[] | select(.expired == false) | .id') || artifact_ids=""
+            if [[ -n "$EXPECTED_ARTIFACT_ID" && "$artifact_ids" == "$EXPECTED_ARTIFACT_ID" ]]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The Pages artifact was uploaded but is not yet visible."
+          exit 1
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
