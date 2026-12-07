@@ -23,6 +23,28 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Assemble project videos
+        working-directory: assets
+        shell: bash
+        run: |
+          for project in ch32 fpga; do
+            if [[ "$project" == ch32 ]]; then
+              count=5
+            else
+              count=11
+            fi
+            parts=()
+            for ((i=1; i<=count; i++)); do
+              printf -v part '%s-demo.part%02d' "$project" "$i"
+              parts+=("$part")
+            done
+            cat "${parts[@]}" > "$project-demo.mp4"
+            rm -- "${parts[@]}"
+          done
+          sha256sum -c <<'CHECKSUMS'
+          2765ea87b1addb9e57993c95a112abad3137c82b1a303a0013c01dafeabfdad4  ch32-demo.mp4
+          827e23e3553c6911c4cc5d19d91799a1f85986010e25a9cd7aa3c7e92335b735  fpga-demo.mp4
+          CHECKSUMS
       - name: Upload site files
         uses: actions/upload-pages-artifact@v4
         with:
